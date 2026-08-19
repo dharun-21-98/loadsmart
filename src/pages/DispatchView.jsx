@@ -70,7 +70,7 @@ const DispatchView = ({ moduleConfig, userRole }) => {
               <div className="modal-body">
                 <p className="text-muted mb-4">Select an available vehicle for load {selectedLoadId}</p>
                 <div className="selection-list">
-                  {vehicles.filter(v => v.status === 'Available').map(vehicle => (
+                  {vehicles.filter(v => v.availability === 'Available').map(vehicle => (
                     <div key={vehicle.id} className="selection-item">
                       <div className="selection-info">
                         <strong>{vehicle.id}</strong>
@@ -95,11 +95,11 @@ const DispatchView = ({ moduleConfig, userRole }) => {
               <div className="modal-body">
                 <p className="text-muted mb-4">Select an available driver for load {selectedLoadId}</p>
                 <div className="selection-list">
-                  {drivers.filter(d => d.status === 'Available').map(driver => (
+                  {drivers.filter(d => d.availability === 'Available').map(driver => (
                     <div key={driver.id} className="selection-item">
                       <div className="selection-info">
                         <strong>{driver.name}</strong>
-                        <span className="text-muted text-sm">{driver.id} • {driver.phone}</span>
+                        <span className="text-muted text-sm">{driver.licenseType} • Exp: {driver.licenseExpiry}</span>
                       </div>
                       <button className="btn btn-primary btn-sm" onClick={() => handleAssignDriver(driver.id)}>Select</button>
                     </div>
@@ -441,13 +441,17 @@ const DispatchView = ({ moduleConfig, userRole }) => {
                     <div>{load.origin} → {load.destination}</div>
                     <div className="text-muted mt-1">{load.vehicleType} • {load.weight} Tons</div>
                   </div>
-                  {(userRole === 'admin' || userRole === 'fleet_manager') && (
+                  {(userRole === 'admin' || userRole === 'fleet_manager') ? (
                     <button 
                       className="btn btn-primary btn-sm w-full"
                       onClick={() => { setSelectedLoadId(load.id); setShowVehicleModal(true); }}
                     >
                       <Truck size={14} className="mr-1"/> Assign Vehicle
                     </button>
+                  ) : (
+                    <div className="text-center text-xs text-muted mt-2 bg-base p-2 rounded border border-border border-dashed">
+                      Pending Assignment by Fleet Manager
+                    </div>
                   )}
                 </div>
               ))}
@@ -474,13 +478,17 @@ const DispatchView = ({ moduleConfig, userRole }) => {
                       <span className="font-medium">{load.vehicleId}</span>
                     </div>
                   </div>
-                  {(userRole === 'admin' || userRole === 'fleet_manager') && (
+                  {(userRole === 'admin' || userRole === 'fleet_manager') ? (
                     <button 
                       className="btn btn-primary btn-sm w-full"
                       onClick={() => { setSelectedLoadId(load.id); setShowDriverModal(true); }}
                     >
                       <User size={14} className="mr-1"/> Assign Driver
                     </button>
+                  ) : (
+                    <div className="text-center text-xs text-muted mt-2 bg-base p-2 rounded border border-border border-dashed">
+                      Pending Driver Allocation
+                    </div>
                   )}
                 </div>
               ))}
