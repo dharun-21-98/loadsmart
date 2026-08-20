@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PERSONAS } from '../constants/roles';
 import { ArrowRight, Truck } from 'lucide-react';
+import clientLogo from '../assets/client-logo.png';
 import './Login.css';
 
 const Login = ({ onLogin }) => {
@@ -32,9 +33,7 @@ const Login = ({ onLogin }) => {
       
       <div className={`login-card glass-panel animate-fade-in ${isAnimating ? 'slide-out' : ''}`}>
         <div className="login-header">
-          <div className="logo-placeholder gradient-bg flex-center">
-            <Truck color="white" size={28} />
-          </div>
+          <img src={clientLogo} alt="Loadsmart Client Logo" style={{ height: '60px', marginBottom: '16px', maxWidth: '100%', objectFit: 'contain' }} />
           <h1 className="gradient-text">Loadsmart Platform</h1>
           <p>Transportation Operations System</p>
         </div>

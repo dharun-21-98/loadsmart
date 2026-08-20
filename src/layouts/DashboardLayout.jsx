@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { getModulesForRole } from '../constants/roles';
+import clientLogo from '../assets/client-logo.png';
 import { LogOut, Truck, Bell, Search, Menu, X } from 'lucide-react';
 import './DashboardLayout.css';
 
@@ -19,11 +20,8 @@ const DashboardLayout = ({ user, onLogout }) => {
     <div className="layout-container">
       {/* Sidebar */}
       <aside className={`sidebar glass-panel ${sidebarOpen ? 'open' : 'closed'}`}>
-        <div className="sidebar-header">
-          <div className="logo-placeholder gradient-bg flex-center">
-            <Truck color="white" size={20} />
-          </div>
-          {sidebarOpen && <h2 className="gradient-text">Loadsmart</h2>}
+        <div className="sidebar-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: sidebarOpen ? '20px' : '20px 0' }}>
+          <img src={clientLogo} alt="Loadsmart Client Logo" style={{ height: '40px', maxWidth: '100%', objectFit: 'contain' }} />
         </div>
         
         <nav className="sidebar-nav">
